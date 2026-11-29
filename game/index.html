@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ember vs Tide: an original two-player fighting game. Same-screen versus, health bars, ranged moves, best-of-3 rounds. Plays offline, zero network requests.">
+<title>Ember vs Tide — a two-player fighting game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #14102a; height: 100%; overflow: hidden; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-family: system-ui, sans-serif; color: #e8e2ff; }
+  #wrap { width: 1280px; max-width: 100vw; }
+  canvas { display: block; width: 100%; height: auto; background: #1b1038;
+           outline: 2px solid #ffd23d; border-radius: 8px; box-sizing: border-box; }
+  #help { display: flex; justify-content: space-between; padding: 8px 4px 0;
+          font-size: 14px; color: #b9aee0; }
+  #help b { color: #ffd23d; }
+  #help span { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="480"></canvas>
+  <div id="help">
+    <span><b>P1 EMBER</b> &nbsp; A/D move · W jump · S block · F punch · G kick · H special</span>
+    <span><b>P2 TIDE</b> &nbsp; ←/→ move · ↑ jump · ↓ block · K punch · L kick · . special</span>
+    <span>1 vs CPU · 2 two players · R rematch · M mute</span>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
