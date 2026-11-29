@@ -31,14 +31,16 @@ function copyTreeSorted(srcDir, destDir) {
   }
 }
 
-rmSync(OUT_DIR, { recursive: true, force: true });
 mkdirSync(OUT_DIR, { recursive: true });
+for (const child of ['game', 'screenshots', 'dossier.json']) {
+  rmSync(join(OUT_DIR, child), { recursive: true, force: true });
+}
 const indexHtml = join(REPO_ROOT, 'game', 'index.html');
 if (!statSync(indexHtml, { throwIfNoEntry: false })) {
   throw new Error('game/index.html is missing; cannot build the entry');
 }
 copyTreeSorted(join(REPO_ROOT, 'game'), join(OUT_DIR, 'game'));
 copyTreeSorted(join(REPO_ROOT, 'screenshots'), join(OUT_DIR, 'screenshots'));
-const dossier = buildDossier(REPO_ROOT, CAPS);
+const dossier = buildDossier(OUT_DIR, CAPS);
 writeFileSync(join(OUT_DIR, 'dossier.json'), dossier);
 console.log(`wrote ${OUT_DIR}: game/ + screenshots/ + dossier.json (${dossier.length} bytes)`);
